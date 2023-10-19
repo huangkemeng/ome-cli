@@ -1,0 +1,1 @@
+﻿dotnet ef database update --project ../SJ.Node.Cli.Api.Infrastructure

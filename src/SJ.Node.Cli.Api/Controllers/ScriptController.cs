@@ -1,0 +1,37 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using SJ.Node.Cli.Api.Controllers.Bases;
+using SJ.Node.Cli.Api.Primary.Contracts;
+
+namespace SJ.Node.Cli.Api.Controllers;
+
+public class ScriptController : ClientBaseController
+{
+    /// <summary>
+    /// 创建脚本
+    /// </summary>
+    /// <param name="command"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    [HttpPost]
+    public async Task<IActionResult> CreateScript(CreateScriptCommand command, CancellationToken cancellationToken)
+    {
+        await Mediator.SendAsync(command, cancellationToken);
+        return Ok();
+    }
+
+    /// <summary>
+    /// 获取脚本
+    /// </summary>
+    /// <param name="request"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    [HttpGet("list")]
+    [ProducesResponseType(typeof(GetScriptListResponse), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetTemplateList([FromQuery] GetScriptListRequest request,
+        CancellationToken cancellationToken)
+    {
+        var response =
+            await Mediator.RequestAsync<GetScriptListRequest, GetScriptListResponse>(request, cancellationToken);
+        return Ok(response);
+    }
+}

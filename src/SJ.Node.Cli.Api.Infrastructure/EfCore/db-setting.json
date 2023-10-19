@@ -1,0 +1,8 @@
+{
+  "DbSetting": {
+    "ConnectionStrings": {
+      "WebApi": "Server=mssql-server;Database=SjNodeCli;User Id=sa;Password=local.nopwd;Encrypt=True;TrustServerCertificate=true;",
+      "IntegrationTest": "Server=mssql-server;Database=SjNodeCli_Test;User Id=sa;Password=local.nopwd;Encrypt=True;TrustServerCertificate=true;"
+    }
+  }
+}
