@@ -2,6 +2,6 @@
 
 public enum SwaggerApiGroupNames
 {
-    [SwaggerGroupInfo(Title = "SJ Node Client接口文档", Description = "Node Client端", Version = "v1")]
-    NodeClient
+    [SwaggerGroupInfo(Title = "SJ Node Cli接口文档", Description = "Node Cli端", Version = "v1")]
+    NodeCli
 }

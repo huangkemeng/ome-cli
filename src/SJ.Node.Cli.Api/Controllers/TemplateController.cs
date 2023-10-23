@@ -4,7 +4,7 @@ using SJ.Node.Cli.Api.Primary.Contracts;
 
 namespace SJ.Node.Cli.Api.Controllers;
 
-public class TemplateController : ClientBaseController
+public class TemplateController : CliBaseController
 {
     /// <summary>
     /// 创建模板

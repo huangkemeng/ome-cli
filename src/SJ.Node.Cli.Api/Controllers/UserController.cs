@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace SJ.Node.Cli.Api.Controllers;
 
-public class UserController : ClientBaseController
+public class UserController : CliBaseController
 {
     /// <summary>
     /// 用户登录

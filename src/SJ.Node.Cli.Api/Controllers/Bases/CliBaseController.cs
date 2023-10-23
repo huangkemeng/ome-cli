@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace SJ.Node.Cli.Api.Controllers.Bases;
 
 [Route("api/cli/[controller]")]
-[SwaggerApiGroup(SwaggerApiGroupNames.NodeClient)]
-public class ClientBaseController : BaseController
+[SwaggerApiGroup(SwaggerApiGroupNames.NodeCli)]
+public class CliBaseController : BaseController
 {
 }

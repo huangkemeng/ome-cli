@@ -4,7 +4,7 @@ using SJ.Node.Cli.Api.Primary.Contracts;
 
 namespace SJ.Node.Cli.Api.Controllers;
 
-public class ScriptController : ClientBaseController
+public class ScriptController : CliBaseController
 {
     /// <summary>
     /// 创建脚本
