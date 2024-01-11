@@ -29,6 +29,10 @@ namespace SJ.Node.Cli.Api.Infrastructure.Migrations
                         .HasColumnType("UniqueIdentifier")
                         .HasColumnName("Id");
 
+                    b.Property<bool>("AllowOthersViewContent")
+                        .HasColumnType("Bit")
+                        .HasColumnName("AllowOthersViewContent");
+
                     b.Property<string>("Content")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -53,6 +57,9 @@ namespace SJ.Node.Cli.Api.Infrastructure.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("NVarChar")
                         .HasColumnName("Label");
+
+                    b.Property<int>("Language")
+                        .HasColumnType("int");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -138,6 +145,50 @@ namespace SJ.Node.Cli.Api.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Template", (string)null);
+                });
+
+            modelBuilder.Entity("SJ.Node.Cli.Api.Primary.Entities.User", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("UniqueIdentifier")
+                        .HasColumnName("Id");
+
+                    b.Property<Guid?>("CreatedBy")
+                        .HasColumnType("UniqueIdentifier")
+                        .HasColumnName("CreatedBy");
+
+                    b.Property<DateTimeOffset>("CreatedOn")
+                        .HasColumnType("DateTimeOffset")
+                        .HasColumnName("CreatedOn");
+
+                    b.Property<bool>("Enable")
+                        .HasColumnType("Bit")
+                        .HasColumnName("Enable");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("NVarChar")
+                        .HasColumnName("Password");
+
+                    b.Property<Guid?>("UpdatedBy")
+                        .HasColumnType("UniqueIdentifier")
+                        .HasColumnName("UpdatedBy");
+
+                    b.Property<DateTimeOffset?>("UpdatedOn")
+                        .HasColumnType("DateTimeOffset")
+                        .HasColumnName("UpdatedOn");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("NVarChar")
+                        .HasColumnName("Username");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("User", (string)null);
                 });
 #pragma warning restore 612, 618
         }

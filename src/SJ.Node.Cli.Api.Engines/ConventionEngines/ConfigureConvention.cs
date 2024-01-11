@@ -14,6 +14,9 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
+using SJ.Node.Cli.Api.Engines.EfCoreEngines;
+using SJ.Node.Cli.Api.Primary.Bases;
+using SJ.Node.Cli.Api.Primary.Entities;
 
 namespace SJ.Node.Cli.Api.Engines.ConventionEngines;
 
@@ -37,6 +40,7 @@ public class ConfigureConvention : IBuilderEngine
         services.AddEndpointsApiExplorer();
         AddCors();
         AddJwt();
+        services.AddHostedService<DbUpWorker>();
     }
 
     private void AddCors()
@@ -71,10 +75,11 @@ public class ConfigureConvention : IBuilderEngine
                 var jwtSetting = provider.GetService<JwtSetting>() ??
                                  throw new BusinessException($"获取配置文件{nameof(JwtSetting)}失败",
                                      BusinessExceptionTypeEnum.ConfigurationError);
+
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
-                    ValidateIssuer = false,
-                    ValidateAudience = false,
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
                     ValidateLifetime = true,
                     ValidateIssuerSigningKey = true,
                     ValidIssuer = jwtSetting.Issuer,
@@ -85,17 +90,24 @@ public class ConfigureConvention : IBuilderEngine
                 };
                 options.Events = new JwtBearerEvents
                 {
-                    OnTokenValidated = context =>
+                    OnTokenValidated = async (context) =>
                     {
                         var principal = context.Principal;
                         if (principal != null)
                         {
                             var tokenType = principal.FindFirstValue(JwtService.TokenTypeConst);
-                            if (tokenType == TokenTypeEnum.AccessToken.ToString()) return Task.CompletedTask;
+                            if (tokenType == TokenTypeEnum.AccessToken.ToString())
+                            {
+                                var current = provider.GetRequiredService<ICurrent<User>>();
+                                var currentUser = await current.QueryAsync();
+                                if (currentUser is { Enable: true })
+                                {
+                                    return;
+                                }
+                            }
                         }
 
                         context.Response.StatusCode = 401;
-                        return Task.CompletedTask;
                     },
                     OnForbidden = _ => Task.CompletedTask,
                     OnAuthenticationFailed = _ => Task.CompletedTask,

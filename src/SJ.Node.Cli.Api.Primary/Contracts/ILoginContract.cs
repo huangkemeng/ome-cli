@@ -4,7 +4,7 @@ using Mediator.Net.Contracts;
 namespace SJ.Node.Cli.Api.Primary.Contracts;
 
 /// <summary>
-///  一个契约例子，可以删除
+///  用户登录
 /// </summary>
 public interface ILoginContract : ICommandContract<LoginCommand, LoginResponse>
 {
@@ -25,8 +25,4 @@ public class LoginResponse : IResponse
     /// </summary>
     public string AccessToken { get; set; }
 
-    /// <summary>
-    /// 刷新凭证
-    /// </summary>
-    public string RefreshToken { get; set; }
 }

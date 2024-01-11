@@ -34,4 +34,17 @@ public class TemplateController : CliBaseController
             await Mediator.RequestAsync<GetTemplateListRequest, GetTemplateListResponse>(request, cancellationToken);
         return Ok(response);
     }
+
+    /// <summary>
+    /// 发布模板
+    /// </summary>
+    /// <param name="command"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    [HttpPost]
+    public async Task<IActionResult> CreateTemplate(PublishTemplateCommand command, CancellationToken cancellationToken)
+    {
+        await Mediator.SendAsync(command, cancellationToken);
+        return Ok();
+    }
 }

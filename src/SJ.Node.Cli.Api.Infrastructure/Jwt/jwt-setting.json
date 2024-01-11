@@ -1,9 +1,9 @@
 {
   "JwtSetting": {
-    "Issuer": "Issuer",
-    "SignKey": "SignKey",
-    "Audience": "Audience",
+    "Issuer": "sj-cli-api",
+    "SignKey": "sj4QG71JnJvdF417w4DvZt2kJprHueUaCli",
+    "Audience": "sj-cli",
     "LongExpiresInMinutes": 43200,
-    "ShortExpiresInMinutes": 1440
+    "ShortExpiresInMinutes": 43200
   }
 }

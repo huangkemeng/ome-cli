@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using Mediator.Net.Context;
 using Microsoft.EntityFrameworkCore;
+using SJ.Node.Cli.Api.Primary.Bases;
 using SJ.Node.Cli.Api.Primary.Contracts;
 using SJ.Node.Cli.Api.Primary.Contracts.Bases;
 using SJ.Node.Cli.Api.Primary.Entities;
@@ -12,6 +13,7 @@ public class CreateScriptHandler : ICreateScriptContract
 {
     private readonly DbSet<Script> scriptSet;
     private readonly IAgileMapper agileMapper;
+    private readonly ICurrent<User> currentUser;
 
     public void Validate(ContractValidator<CreateScriptCommand> validator)
     {
@@ -27,15 +29,18 @@ public class CreateScriptHandler : ICreateScriptContract
         throw new NotImplementedException();
     }
 
-    public CreateScriptHandler(DbSet<Script> scriptSet, IAgileMapper agileMapper)
+    public CreateScriptHandler(DbSet<Script> scriptSet, IAgileMapper agileMapper, ICurrent<User> currentUser)
     {
         this.scriptSet = scriptSet;
         this.agileMapper = agileMapper;
+        this.currentUser = currentUser;
     }
 
     public async Task Handle(IReceiveContext<CreateScriptCommand> context, CancellationToken cancellationToken)
     {
+        var userId = await currentUser.GetCurrentUserIdAsync();
         var newScript = agileMapper.Map<CreateScriptCommand, Script>(context.Message);
+        newScript.CreatedBy = userId;
         await scriptSet.AddAsync(newScript, cancellationToken);
     }
 }

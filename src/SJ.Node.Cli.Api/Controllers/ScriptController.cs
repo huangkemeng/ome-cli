@@ -34,4 +34,17 @@ public class ScriptController : CliBaseController
             await Mediator.RequestAsync<GetScriptListRequest, GetScriptListResponse>(request, cancellationToken);
         return Ok(response);
     }
+
+    /// <summary>
+    /// 发布脚本
+    /// </summary>
+    /// <param name="command"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    [HttpPost]
+    public async Task<IActionResult> CreateScript(PublishScriptCommand command, CancellationToken cancellationToken)
+    {
+        await Mediator.SendAsync(command, cancellationToken);
+        return Ok();
+    }
 }

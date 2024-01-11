@@ -27,5 +27,16 @@ public class Script : IEfDbEntity<Script>, IMainEntity
     public string Content { get; set; }
     public string? Platform { get; set; }
     public string? Label { get; set; }
+
+    public bool AllowOthersViewContent { get; set; }
+    
+    public ScriptLanguageEnum Language { get; set; }
     public bool IsPublic { get; set; }
+}
+
+public enum ScriptLanguageEnum
+{
+    PowerShell,
+    Shell,
+    NodeJs
 }

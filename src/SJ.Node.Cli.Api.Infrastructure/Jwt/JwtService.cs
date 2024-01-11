@@ -24,12 +24,11 @@ public class JwtService
     /// <returns></returns>
     public string GenerateRefreshJwtToken(string accessToken)
     {
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSetting.SignKey));
+        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(accessToken));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
         var claims = new[]
         {
             new Claim(TokenTypeConst, TokenTypeEnum.RefreshToken.ToString()),
-            new Claim(AccessTokenConst, accessToken)
         };
         var tokenDescriptor = new SecurityTokenDescriptor
         {
@@ -56,8 +55,9 @@ public class JwtService
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
         var claims = new[]
         {
-            new Claim(JwtRegisteredClaimNames.Sid, sid),
-            new Claim(TokenTypeConst, TokenTypeEnum.AccessToken.ToString())
+            new Claim(JwtRegisteredClaimNames.Sub, sid),
+            new Claim(TokenTypeConst, TokenTypeEnum.AccessToken.ToString()),
+            new Claim(ClaimTypes.NameIdentifier, sid)
         };
         var tokenDescriptor = new SecurityTokenDescriptor
         {
@@ -74,6 +74,29 @@ public class JwtService
     }
 
     /// <summary>
+    ///     验证Refresh Token
+    /// </summary>
+    /// <param name="token">token</param>
+    /// <param name="accessToken"></param>
+    /// <returns></returns>
+    public Task<TokenValidationResult> ValidateRefreshTokenAsync(string token, string accessToken)
+    {
+        var tokenHandler = new JwtSecurityTokenHandler();
+        TokenValidationParameters tokenValidationParameters = new()
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuer = jwtSetting.Issuer,
+            ValidAudience = jwtSetting.Audience,
+            RequireExpirationTime = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(accessToken))
+        };
+        return tokenHandler.ValidateTokenAsync(token, tokenValidationParameters);
+    }
+
+    /// <summary>
     ///     验证token
     /// </summary>
     /// <param name="token">token</param>
@@ -84,8 +107,8 @@ public class JwtService
         var tokenHandler = new JwtSecurityTokenHandler();
         TokenValidationParameters tokenValidationParameters = new()
         {
-            ValidateIssuer = false,
-            ValidateAudience = false,
+            ValidateIssuer = true,
+            ValidateAudience = true,
             ValidateLifetime = validateLifetime,
             ValidateIssuerSigningKey = true,
             ValidIssuer = jwtSetting!.Issuer,
