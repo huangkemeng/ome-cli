@@ -42,7 +42,8 @@ public class RegisterDbSet : IBuilderEngine
                         var dbContext = c.Resolve<SqlDbContext>();
                         return dbSettMethodGenericType.Invoke(dbContext, null);
                     })
-                    .As(dbSetGenericType);
+                    .As(dbSetGenericType)
+                    .InstancePerLifetimeScope();
             }
         }
     }

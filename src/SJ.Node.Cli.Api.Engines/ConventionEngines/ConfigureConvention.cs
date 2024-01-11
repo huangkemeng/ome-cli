@@ -1,6 +1,8 @@
 ﻿using System.Globalization;
 using System.Security.Claims;
 using System.Text;
+using Autofac;
+using Autofac.Extensions.DependencyInjection;
 using SJ.Node.Cli.Api.Engines.Bases;
 using SJ.Node.Cli.Api.Infrastructure.Jwt;
 using SJ.Node.Cli.Api.Infrastructure.Settings;
@@ -56,10 +58,14 @@ public class ConfigureConvention : IBuilderEngine
                     .AllowAnyMethod()
                     .SetIsOriginAllowedToAllowWildcardSubdomains();
                 if (environment?.IsProduction() == true)
+                {
                     policy.WithOrigins(corSetting?.Origins ?? new string[] { })
                         .AllowCredentials();
+                }
                 else
+                {
                     policy.AllowAnyOrigin();
+                }
             });
         });
     }
@@ -75,7 +81,6 @@ public class ConfigureConvention : IBuilderEngine
                 var jwtSetting = provider.GetService<JwtSetting>() ??
                                  throw new BusinessException($"获取配置文件{nameof(JwtSetting)}失败",
                                      BusinessExceptionTypeEnum.ConfigurationError);
-
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
                     ValidateIssuer = true,
@@ -98,7 +103,8 @@ public class ConfigureConvention : IBuilderEngine
                             var tokenType = principal.FindFirstValue(JwtService.TokenTypeConst);
                             if (tokenType == TokenTypeEnum.AccessToken.ToString())
                             {
-                                var current = provider.GetRequiredService<ICurrent<User>>();
+                                var root = context.HttpContext.RequestServices.GetAutofacRoot();
+                                var current = root.Resolve<ICurrent<User>>();
                                 var currentUser = await current.QueryAsync();
                                 if (currentUser is { Enable: true })
                                 {

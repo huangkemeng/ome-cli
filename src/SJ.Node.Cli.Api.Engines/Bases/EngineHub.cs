@@ -58,8 +58,12 @@ public static class EngineHub
         var services = serviceCollection.BuildServiceProvider();
         var engines = services.GetServices<IBuilderEngine>().ToArray();
         if (engines is { Length: > 0 })
+        {
             foreach (var engine in engines)
+            {
                 engine.Run();
+            }
+        }
 
         containerBuilder.Populate(serviceCollection);
     }
@@ -68,8 +72,12 @@ public static class EngineHub
     {
         var engines = services.GetServices<IAppEngine>().ToArray();
         if (engines is { Length: > 0 })
+        {
             foreach (var engine in engines)
+            {
                 engine.Run();
+            }
+        }
     }
 
     public static IContainer TestBuildWithEngines(this ContainerBuilder containerBuilder,

@@ -26,20 +26,28 @@ public class RegisterMarkedServices : IBuilderEngine
         foreach (var implementationType in types)
         {
             var asTypeFlag = implementationType.GetCustomAttribute<AsTypeAttribute>()!;
-            if (asTypeFlag.Types != null && asTypeFlag.Types.Any())
+            if (asTypeFlag.Types is { Length: > 0 })
             {
                 foreach (var baseType in asTypeFlag.Types)
+                {
                     AddService(services, asTypeFlag.Lifetime, baseType, implementationType);
+                }
             }
             else
             {
                 var baseTypes = implementationType.GetInterfaces();
-                if (baseTypes != null && baseTypes.Any())
+                if (baseTypes.Any())
+                {
                     foreach (var baseType in baseTypes)
+                    {
                         AddService(services, asTypeFlag.Lifetime, baseType, implementationType);
+                    }
+                }
 
-                if (implementationType.BaseType != null)
+                if (implementationType.BaseType != null && implementationType.BaseType != typeof(object))
+                {
                     AddService(services, asTypeFlag.Lifetime, implementationType.BaseType, implementationType);
+                }
 
                 AddService(services, asTypeFlag.Lifetime, implementationType, implementationType);
             }
