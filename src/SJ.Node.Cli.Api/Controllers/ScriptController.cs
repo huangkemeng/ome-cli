@@ -47,4 +47,21 @@ public class ScriptController : CliBaseController
         await Mediator.SendAsync(command, cancellationToken);
         return Ok();
     }
+
+    /// <summary>
+    /// 查看脚本内容
+    /// </summary>
+    /// <param name="request"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    [HttpGet("content/view")]
+    [ProducesResponseType(typeof(ViewScriptContentResponse), StatusCodes.Status200OK)]
+    public async Task<IActionResult> ViewScriptContent([FromQuery] ViewScriptContentRequest request,
+        CancellationToken cancellationToken)
+    {
+        var response =
+            await Mediator.RequestAsync<ViewScriptContentRequest, ViewScriptContentResponse>(request,
+                cancellationToken);
+        return Ok(response);
+    }
 }

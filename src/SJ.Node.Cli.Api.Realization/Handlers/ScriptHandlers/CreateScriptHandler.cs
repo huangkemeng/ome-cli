@@ -39,6 +39,14 @@ public class CreateScriptHandler : ICreateScriptContract
     public async Task Handle(IReceiveContext<CreateScriptCommand> context, CancellationToken cancellationToken)
     {
         var userId = await currentUser.GetCurrentUserIdAsync();
+        var script = await scriptSet.FirstOrDefaultAsync(e => e.CreatedBy == userId && e.Name == context.Message.Name,
+            cancellationToken);
+
+        if (script is not null)
+        {
+            throw new BusinessException($"已经存在名为'{context.Message.Name}'的脚本");
+        }
+
         var newScript = agileMapper.Map<CreateScriptCommand, Script>(context.Message);
         newScript.CreatedBy = userId;
         await scriptSet.AddAsync(newScript, cancellationToken);

@@ -28,18 +28,26 @@ public class CreateTemplateHandler : ICreateTemplateContract
     {
         throw new NotImplementedException();
     }
- 
-    public CreateTemplateHandler(DbSet<Template> templateSet, IAgileMapper mapper,ICurrent<User> currentUser)
-     {
+
+    public CreateTemplateHandler(DbSet<Template> templateSet, IAgileMapper mapper, ICurrent<User> currentUser)
+    {
         this.templateSet = templateSet;
         this.mapper = mapper;
         this.currentUser = currentUser;
-     }
+    }
 
     public async Task Handle(IReceiveContext<CreateTemplateCommand> context, CancellationToken cancellationToken)
     {
+        var userId = await currentUser.GetCurrentUserIdAsync();
+        var temp = await templateSet.FirstOrDefaultAsync(e => e.CreatedBy == userId && e.Name == context.Message.Name,
+            cancellationToken);
+        if (temp is not null)
+        {
+            throw new BusinessException($"已存在名为'{context.Message.Name}'的模板", BusinessExceptionTypeEnum.DataStatus);
+        }
+
         var newTemplate = mapper.Map<CreateTemplateCommand, Template>(context.Message);
-        newTemplate.CreatedBy = await currentUser.GetCurrentUserIdAsync();
+        newTemplate.CreatedBy = userId;
         await templateSet.AddAsync(newTemplate, cancellationToken);
     }
 }
