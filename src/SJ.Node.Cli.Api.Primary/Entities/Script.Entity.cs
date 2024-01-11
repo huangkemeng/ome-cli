@@ -29,7 +29,7 @@ public class Script : IEfDbEntity<Script>, IMainEntity
     public string? Label { get; set; }
 
     public bool AllowOthersViewContent { get; set; }
-    
+
     public ScriptLanguageEnum Language { get; set; }
     public bool IsPublic { get; set; }
 }
@@ -38,5 +38,6 @@ public enum ScriptLanguageEnum
 {
     PowerShell,
     Shell,
-    NodeJs
+    NodeJs,
+    Dockerfile
 }
