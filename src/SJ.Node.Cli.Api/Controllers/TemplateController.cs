@@ -41,8 +41,8 @@ public class TemplateController : CliBaseController
     /// <param name="command"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    [HttpPost]
-    public async Task<IActionResult> CreateTemplate(PublishTemplateCommand command, CancellationToken cancellationToken)
+    [HttpPost("publish")]
+    public async Task<IActionResult> PublishTemplate(PublishTemplateCommand command, CancellationToken cancellationToken)
     {
         await Mediator.SendAsync(command, cancellationToken);
         return Ok();

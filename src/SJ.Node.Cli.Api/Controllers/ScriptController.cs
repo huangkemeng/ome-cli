@@ -41,8 +41,8 @@ public class ScriptController : CliBaseController
     /// <param name="command"></param>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
-    [HttpPost]
-    public async Task<IActionResult> CreateScript(PublishScriptCommand command, CancellationToken cancellationToken)
+    [HttpPost("publish")]
+    public async Task<IActionResult> PublishScript(PublishScriptCommand command, CancellationToken cancellationToken)
     {
         await Mediator.SendAsync(command, cancellationToken);
         return Ok();
