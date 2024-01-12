@@ -16,6 +16,9 @@ public class Script : IEfDbEntity<Script>, IMainEntity
         builder.AutoConfigure();
         builder.Property(e => e.IsPublic)
             .HasDefaultValue(false);
+
+        builder.Property(e => e.Content)
+            .HasColumnType("nvarchar(max)");
     }
 
     public Guid Id { get; set; }

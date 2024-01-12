@@ -36,7 +36,7 @@ namespace SJ.Node.Cli.Api.Infrastructure.Migrations
                     b.Property<string>("Content")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("NVarChar")
+                        .HasColumnType("nvarchar(max)")
                         .HasColumnName("Content");
 
                     b.Property<Guid?>("CreatedBy")
@@ -102,7 +102,7 @@ namespace SJ.Node.Cli.Api.Infrastructure.Migrations
 
                     b.Property<string>("GitUrl")
                         .IsRequired()
-                        .HasMaxLength(100)
+                        .HasMaxLength(500)
                         .HasColumnType("NVarChar")
                         .HasColumnName("GitUrl");
 
@@ -114,7 +114,7 @@ namespace SJ.Node.Cli.Api.Infrastructure.Migrations
 
                     b.Property<string>("Label")
                         .IsRequired()
-                        .HasMaxLength(100)
+                        .HasMaxLength(200)
                         .HasColumnType("NVarChar")
                         .HasColumnName("Label");
 
@@ -125,7 +125,7 @@ namespace SJ.Node.Cli.Api.Infrastructure.Migrations
                         .HasColumnName("Name");
 
                     b.Property<string>("Replaced")
-                        .HasMaxLength(100)
+                        .HasMaxLength(200)
                         .HasColumnType("NVarChar")
                         .HasColumnName("Replaced");
 

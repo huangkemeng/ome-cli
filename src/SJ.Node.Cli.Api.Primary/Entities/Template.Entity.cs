@@ -16,6 +16,15 @@ public class Template : IEfDbEntity<Template>, IMainEntity
         builder.AutoConfigure();
         builder.Property(e => e.IsPublic)
             .HasDefaultValue(false);
+
+        builder.Property(e => e.Label)
+            .HasMaxLength(200);
+        
+        builder.Property(e => e.GitUrl)
+            .HasMaxLength(500);
+
+        builder.Property(e => e.Replaced)
+            .HasMaxLength(200);
     }
 
     public Guid Id { get; set; }
