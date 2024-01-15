@@ -13,6 +13,7 @@ public static class EngineHub
     public static WebApplication BuildWithEngines(this WebApplicationBuilder builder)
     {
         var configuration = builder.Services.AddSettings(e => e.Scene = SceneOptions.WebApi);
+        builder.Logging.AddSeqLog();
         builder.Configuration.AddConfiguration(configuration);
         builder.Services.RegisterEngines();
         builder.StartBuilderEngines();
