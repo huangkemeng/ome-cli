@@ -64,4 +64,30 @@ public class ScriptController : CliBaseController
                 cancellationToken);
         return Ok(response);
     }
+
+    /// <summary>
+    /// 删除脚本
+    /// </summary>
+    /// <param name="command"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    [HttpDelete]
+    public async Task<IActionResult> RemoveScript(RemoveScriptCommand command, CancellationToken cancellationToken)
+    {
+        await Mediator.SendAsync(command, cancellationToken);
+        return Ok();
+    }
+
+    /// <summary>
+    /// 更新脚本
+    /// </summary>
+    /// <param name="command"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    [HttpPut]
+    public async Task<IActionResult> UpdateScript(UpdateScriptCommand command, CancellationToken cancellationToken)
+    {
+        await Mediator.SendAsync(command, cancellationToken);
+        return Ok();
+    }
 }

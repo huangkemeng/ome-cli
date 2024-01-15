@@ -42,7 +42,34 @@ public class TemplateController : CliBaseController
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     [HttpPost("publish")]
-    public async Task<IActionResult> PublishTemplate(PublishTemplateCommand command, CancellationToken cancellationToken)
+    public async Task<IActionResult> PublishTemplate(PublishTemplateCommand command,
+        CancellationToken cancellationToken)
+    {
+        await Mediator.SendAsync(command, cancellationToken);
+        return Ok();
+    }
+
+    /// <summary>
+    /// 删除模板
+    /// </summary>
+    /// <param name="command"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    [HttpDelete]
+    public async Task<IActionResult> RemoveTemplate(RemoveTemplateCommand command, CancellationToken cancellationToken)
+    {
+        await Mediator.SendAsync(command, cancellationToken);
+        return Ok();
+    }
+
+    /// <summary>
+    /// 编辑模板
+    /// </summary>
+    /// <param name="command"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    [HttpPut]
+    public async Task<IActionResult> UpdateTemplate(UpdateTemplateCommand command, CancellationToken cancellationToken)
     {
         await Mediator.SendAsync(command, cancellationToken);
         return Ok();
