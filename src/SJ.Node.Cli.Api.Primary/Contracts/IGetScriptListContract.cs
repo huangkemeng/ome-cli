@@ -10,6 +10,7 @@ public interface IGetScriptListContract : IRequestContract<GetScriptListRequest,
 
 public class GetScriptListRequest : IRequest
 {
+    public bool OnlyMine { get; set; }
 }
 
 public class GetScriptListResponse : IResponse
@@ -29,4 +30,6 @@ public class GetScriptListInnerScriptDto
     public bool AllowOthersViewContent { get; set; }
     
     public ScriptLanguageEnum Language { get; set; }
+
+    public bool IsMine { get; set; }
 }

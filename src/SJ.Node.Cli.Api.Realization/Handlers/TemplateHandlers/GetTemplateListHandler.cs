@@ -31,8 +31,18 @@ public class GetTemplateListHandler : IGetTemplateListContract
         CancellationToken cancellationToken)
     {
         var userId = await currentUser.GetCurrentUserIdAsync();
-        var list = await templateSet.Where(e => userId == e.CreatedBy || e.IsPublic).ToListAsync(cancellationToken);
-        return new GetTemplateListResponse()
+        var query = templateSet.AsQueryable();
+        if (context.Message.OnlyMine)
+        {
+            query = query.Where(e => e.CreatedBy == userId);
+        }
+        else
+        {
+            query = query.Where(e => e.CreatedBy == userId || e.IsPublic);
+        }
+
+        var list = await query.ToListAsync(cancellationToken);
+        return new GetTemplateListResponse
         {
             List = list.Select(e => new GetTemplateListInnerTemplateDto()
                 {
@@ -42,7 +52,8 @@ public class GetTemplateListHandler : IGetTemplateListContract
                     Replaced = e.Replaced,
                     GitUrl = e.GitUrl,
                     IsPublic = e.IsPublic,
-                    SetupScriptFileName = e.SetupScriptFileName
+                    SetupScriptFileName = e.SetupScriptFileName,
+                    IsMine = userId == e.CreatedBy
                 })
                 .ToList()
         };

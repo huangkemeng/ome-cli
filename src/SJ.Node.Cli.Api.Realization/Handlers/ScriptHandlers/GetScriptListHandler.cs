@@ -31,7 +31,17 @@ public class GetScriptListHandler : IGetScriptListContract
         CancellationToken cancellationToken)
     {
         var currentId = await currentUser.GetCurrentUserIdAsync();
-        var list = await scriptSet.Where(e => e.CreatedBy == currentId || e.IsPublic).ToListAsync(cancellationToken);
+        var query = scriptSet.AsQueryable();
+        if (context.Message.OnlyMine)
+        {
+            query = query.Where(e => e.CreatedBy == currentId);
+        }
+        else
+        {
+            query = query.Where(e => e.CreatedBy == currentId || e.IsPublic);
+        }
+
+        var list = await query.ToListAsync(cancellationToken);
         return new GetScriptListResponse()
         {
             List = list.Select(e => new GetScriptListInnerScriptDto
@@ -43,7 +53,8 @@ public class GetScriptListHandler : IGetScriptListContract
                     Platform = e.Platform,
                     IsPublic = e.IsPublic,
                     AllowOthersViewContent = e.AllowOthersViewContent,
-                    Language = e.Language
+                    Language = e.Language,
+                    IsMine = currentId == e.CreatedBy
                 })
                 .ToList()
         };

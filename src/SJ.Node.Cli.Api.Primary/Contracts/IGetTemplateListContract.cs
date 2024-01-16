@@ -9,6 +9,7 @@ public interface IGetTemplateListContract : IRequestContract<GetTemplateListRequ
 
 public class GetTemplateListRequest : IRequest
 {
+    public bool OnlyMine { get; set; }
 }
 
 public class GetTemplateListResponse : IResponse
@@ -25,4 +26,6 @@ public class GetTemplateListInnerTemplateDto
     public string? SetupScriptFileName { get; set; }
     public string? Label { get; set; }
     public bool IsPublic { get; set; }
+    
+    public bool IsMine { get; set; }
 }
