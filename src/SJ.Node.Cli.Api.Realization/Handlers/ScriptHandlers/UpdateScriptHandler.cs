@@ -36,7 +36,8 @@ public class UpdateScriptHandler : IUpdateScriptContract
             throw new BusinessException("不允许编辑已上架的脚本，请先下架", BusinessExceptionTypeEnum.DataStatus);
         }
 
-        var duplicatedName = await scriptSet.AnyAsync(e => e.CreatedBy == userId && e.Name == context.Message.Name,
+        var duplicatedName = await scriptSet.AnyAsync(
+            e => e.CreatedBy == userId && e.Name == context.Message.Name && e.Id != context.Message.ScriptId,
             cancellationToken);
 
         if (duplicatedName)

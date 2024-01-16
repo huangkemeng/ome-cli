@@ -37,7 +37,8 @@ public class UpdateTemplateHandler : IUpdateTemplateContract
             throw new BusinessException("不允许编辑已上架的模板，请先下架", BusinessExceptionTypeEnum.DataStatus);
         }
 
-        var duplicatedName = await templateSet.AnyAsync(e => e.CreatedBy == userId && e.Name == context.Message.Name,
+        var duplicatedName = await templateSet.AnyAsync(
+            e => e.CreatedBy == userId && e.Name == context.Message.Name && e.Id != context.Message.TemplateId,
             cancellationToken);
 
         if (duplicatedName)
