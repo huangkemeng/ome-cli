@@ -90,4 +90,21 @@ public class ScriptController : CliBaseController
         await Mediator.SendAsync(command, cancellationToken);
         return Ok();
     }
+
+    /// <summary>
+    /// 获取单个脚本详情
+    /// </summary>
+    /// <param name="request"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    [HttpGet("detail")]
+    [ProducesResponseType(typeof(GetSingleScriptDetailResponse), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetSingleScriptDetail([FromQuery] GetSingleScriptDetailRequest request,
+        CancellationToken cancellationToken)
+    {
+        var response =
+            await Mediator.RequestAsync<GetSingleScriptDetailRequest, GetSingleScriptDetailResponse>(request,
+                cancellationToken);
+        return Ok(response);
+    }
 }

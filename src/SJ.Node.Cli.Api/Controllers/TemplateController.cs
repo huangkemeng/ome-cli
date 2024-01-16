@@ -74,4 +74,21 @@ public class TemplateController : CliBaseController
         await Mediator.SendAsync(command, cancellationToken);
         return Ok();
     }
+
+    /// <summary>
+    /// 获取单个模板详情
+    /// </summary>
+    /// <param name="request"></param>
+    /// <param name="cancellationToken"></param>
+    /// <returns></returns>
+    [HttpGet("detail")]
+    [ProducesResponseType(typeof(GetSingleTemplateDetailResponse), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetSingleTemplateDetail([FromQuery] GetSingleTemplateDetailRequest request,
+        CancellationToken cancellationToken)
+    {
+        var response =
+            await Mediator.RequestAsync<GetSingleTemplateDetailRequest, GetSingleTemplateDetailResponse>(request,
+                cancellationToken);
+        return Ok(response);
+    }
 }
