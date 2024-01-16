@@ -56,7 +56,8 @@ public class TemplateController : CliBaseController
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     [HttpDelete]
-    public async Task<IActionResult> RemoveTemplate(RemoveTemplateCommand command, CancellationToken cancellationToken)
+    public async Task<IActionResult> RemoveTemplate([FromQuery] RemoveTemplateCommand command,
+        CancellationToken cancellationToken)
     {
         await Mediator.SendAsync(command, cancellationToken);
         return Ok();

@@ -72,7 +72,8 @@ public class ScriptController : CliBaseController
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
     [HttpDelete]
-    public async Task<IActionResult> RemoveScript(RemoveScriptCommand command, CancellationToken cancellationToken)
+    public async Task<IActionResult> RemoveScript([FromQuery] RemoveScriptCommand command,
+        CancellationToken cancellationToken)
     {
         await Mediator.SendAsync(command, cancellationToken);
         return Ok();
