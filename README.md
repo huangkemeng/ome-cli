@@ -3,7 +3,7 @@
 [![Version](https://img.shields.io/npm/v/ome-cli.svg)](https://www.npmjs.com/package/ome-cli)
 [![License](https://img.shields.io/npm/l/ome-cli.svg)](https://github.com/your-org/ome-cli/blob/main/LICENSE)
 
-OME CLI 是一個功能強大的命令行工具，用於管理和分享項目模板和腳本。它提供了一個集中的平台，讓開發者可以輕鬆創建、分享和運行跨平台的腳本和項目模板。
+OME(Open、Module、Exchange) CLI 是一個功能強大的命令行工具，用於管理和分享項目模板和腳本。它提供了一個集中的平台，讓開發者可以輕鬆創建、分享和運行跨平台的腳本和項目模板。
 
 ## ✨ 主要功能
 
